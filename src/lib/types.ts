@@ -12,6 +12,8 @@ export interface Special {
   days: string
   hours: string
   details: string
+  /** Street address shown on the card with a directions link. */
+  address: string | null
   ends_on: string | null
   created_by: string | null
   created_at: string
@@ -26,6 +28,8 @@ export interface SpecialInput {
   days: string
   hours: string
   details: string
+  /** Empty string = no address. */
+  address: string
   ends_on: string | null
 }
 
