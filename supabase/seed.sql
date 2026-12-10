@@ -1,8 +1,13 @@
 -- Feast & Fizz — starter specials for Springfield, MO
 -- Run AFTER supabase/migrations/001_init.sql and
 -- supabase/migrations/002_add_address.sql, once, in the Supabase SQL Editor.
--- These six specials were verified from venue sites and local listings on
+-- These specials were verified from venue sites and local listings on
 -- Dec 10, 2026. Prices are exactly as found — do not "fix" them from memory.
+-- Tacos El Gordo was $1 on Mon/Thu; reports now say $1.50 (417 Mag and a
+-- reviewer) though some listings still show $1 — the card says to confirm.
+-- Café Cusco, Retro Metro, The Rock and Haruno list happy hour days/hours
+-- on their own sites but no prices, so their price reads "Happy hour deals"
+-- (same as Rebar). Show Me Chuy prices are from the News-Leader, Jun 2026.
 -- Re-running this file is safe: it first removes the previous seed rows
 -- (rows with no creator) and re-inserts them. Listings added by users are
 -- never touched.
@@ -14,12 +19,12 @@ insert into public.specials
 values
   (
     'Tacos El Gordo',
-    '$1 Tacos',
-    '$1',
+    '$1.50 Tacos',
+    '$1.50',
     'food',
     'Mon, Thu',
     'Hours vary by source — confirm before going',
-    '$1 tacos on Mondays and Thursdays. Two Springfield locations: 1510 N National Ave and 5360 S Campbell Ave.',
+    '$1.50 tacos on Mondays and Thursdays (up from $1 — some listings still show $1, confirm before going). Two Springfield locations: 1510 N National Ave and 5360 S Campbell Ave.',
     '1510 N National Ave, Springfield, MO',
     null
   ),
@@ -76,5 +81,60 @@ values
     '3–6pm (Thu to close)',
     'Happy hour at both locations, Mon–Fri 3–6pm — Thursdays run 3pm to close. 2902 S Campbell Ave and 2925 W Republic Rd. Bonus: Wing Wednesday, 88¢ wings from 3pm to close. Prices aren''t listed on their site — check the menu.',
     '2902 S Campbell Ave, Springfield, MO',
+    null
+  ),
+  (
+    'Café Cusco',
+    'Happy Hour',
+    'Happy hour deals',
+    'drink',
+    'Mon–Fri',
+    '2–5pm',
+    'Peruvian restaurant on Historic C Street. Happy hour Mon–Fri 2–5pm per their site (cafecusco.com). Pisco sours, Passion Fruit Mojito, plantain chips. Prices aren''t listed on their site — check the menu. (417) 868-8088.',
+    '234 E Commercial St, Springfield, MO 65803',
+    null
+  ),
+  (
+    'Retro Metro',
+    'Happy Hour',
+    'Happy hour deals',
+    'drink',
+    'Mon–Fri',
+    '2–5:30pm',
+    'Wine bar. Happy hour Mon–Fri 2–5:30pm per their site (eatretrometro.com). Prices aren''t listed on their site — check the menu. (417) 720-1708.',
+    '2150 W Republic Rd, Springfield, MO 65807',
+    null
+  ),
+  (
+    'The Rock - Food & Friends',
+    'Happy Hour',
+    'Happy hour deals',
+    'drink',
+    'Mon–Fri',
+    '3–6pm',
+    'Galloway District. Happy hour weekdays 3–6pm per their site (therockmo.com). Steaks, cauliflower crust pizzas, sliders, Limestone Margaritas. Prices aren''t listed on their site — check the menu. (417) 986-0632.',
+    '4018 S Lone Pine Ave, Springfield, MO 65804',
+    null
+  ),
+  (
+    'Haruno',
+    'Happy Hour & Late Night Sushi',
+    'Happy hour deals',
+    'drink',
+    'Mon–Sat, Sun',
+    '4:30–6:30pm (Sun 3–6pm)',
+    'Happy hour Mon–Sat 4:30–6:30pm, Sun 3–6pm per their site (harunosushi.com). Late night specials Mon–Thu 9–10:45pm, Fri/Sat 9–11:15pm. 20+ sakes, martini list. Prices aren''t listed on their site — check the menu. (417) 887-0077.',
+    '3044 S Fremont Ave, Springfield, MO 65804',
+    null
+  ),
+  (
+    'Show Me Chuy',
+    'Happy Hour: $10 Margaritas, $2 Off Cocktails',
+    '$6–$10',
+    'drink',
+    'Tue–Fri',
+    '3–5pm',
+    'Mexican-Italian fusion. Happy hour Tue–Fri 3–5pm: $10 margaritas and mezcalitas, $2 off house cocktails, $6 caprese, $10 toasted ravioli or fried calamari. Per the News-Leader, Jun 2026.',
+    '1410 E Republic Rd, Springfield, MO',
     null
   );
