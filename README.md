@@ -114,7 +114,11 @@ here costs money.
    rules (anyone can read the board; only signed-in users can post; a diary
    is visible only to its owner).
 4. Click **New query** again.
-5. Open `supabase/seed.sql`, copy it, paste it, and press **Run**. This adds
+5. Open `supabase/migrations/002_add_address.sql`, copy it, paste it, and
+   press **Run**. This adds an `address` column to the specials and fills in
+   the six starter addresses (shown on each card with a directions link).
+6. Click **New query** again.
+7. Open `supabase/seed.sql`, copy it, paste it, and press **Run**. This adds
    the six starter Springfield specials (Tacos El Gordo, Civil Kitchen,
    St Michael's, Buffalo Wild Wings, Kai after Dark, Rebar Kitchen & Taproom).
    The prices are exactly as found on venue sites and listings — re-running
@@ -208,6 +212,7 @@ feast-and-fizz/
     favicon.svg
   supabase/
     migrations/001_init.sql — tables, indexes, privacy rules, stats view
+    migrations/002_add_address.sql — address column + starter addresses
     seed.sql                — the six verified Springfield starter specials
   .env.example              — the two values the app needs (no real keys)
 ```
