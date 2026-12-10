@@ -31,6 +31,11 @@ export default function SpecialCard({
   const lastConfirmed = stats?.last_confirmed_at
   const grabs = stats?.grabs_count ?? 0
   const isMine = Boolean(user && special.created_by === user.id)
+  const directionsUrl = special.address
+    ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+        `${special.place}, ${special.address}`,
+      )}`
+    : null
 
   return (
     <article className={`card${tonight ? ' tonight' : ''}`}>
@@ -44,6 +49,14 @@ export default function SpecialCard({
         {tonight && <span className="badge tonight-badge">Tonight</span>}
         {special.ends_on && <span className="badge">Ends {formatDate(special.ends_on)}</span>}
       </div>
+      {special.address && directionsUrl && (
+        <div className="address-line">
+          {special.address}{' '}
+          <a href={directionsUrl} target="_blank" rel="noreferrer">
+            Directions →
+          </a>
+        </div>
+      )}
       <p className="details">{special.details}</p>
       <div className="confirm-line">
         {confirmations > 0 ? (

@@ -16,6 +16,7 @@ const EMPTY: SpecialInput = {
   days: '',
   hours: '',
   details: '',
+  address: '',
   ends_on: null,
 }
 
@@ -30,6 +31,7 @@ export default function SpecialForm({ initial, onSave, onCancel }: SpecialFormPr
           days: initial.days,
           hours: initial.hours,
           details: initial.details,
+          address: initial.address ?? '',
           ends_on: initial.ends_on,
         }
       : EMPTY,
@@ -128,6 +130,17 @@ export default function SpecialForm({ initial, onSave, onCancel }: SpecialFormPr
             placeholder="e.g. 3–6pm (Thu to close)"
           />
         </div>
+      </div>
+      <div>
+        <label htmlFor="sf-address">Address (optional)</label>
+        <input
+          id="sf-address"
+          maxLength={160}
+          value={form.address}
+          onChange={(e) => set('address', e.target.value)}
+          placeholder="e.g. 107 Park Central Sq, Springfield, MO"
+        />
+        <div className="hint">Shown on the card with a directions link.</div>
       </div>
       <div>
         <label htmlFor="sf-ends">End date (optional)</label>
