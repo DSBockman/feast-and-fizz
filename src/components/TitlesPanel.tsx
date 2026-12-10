@@ -33,7 +33,7 @@ function Ladder({ name, ladder, count }: { name: string; ladder: TitleStep[]; co
           return (
             <li key={step.title} className={done ? 'done' : isNext ? 'next-up' : ''}>
               <span className="ladder-row">
-                <TitleIcon name={step.icon} size={16} title={step.title} />
+                <TitleIcon name={step.icon} size={26} title={step.title} />
                 {done ? '✓ ' : ''}
                 {step.title}{' '}
                 <span style={{ color: 'var(--chalk-faint)' }}>({step.at})</span>
