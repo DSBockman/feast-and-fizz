@@ -236,6 +236,13 @@ export default function App() {
   return (
     <div className="app">
       <header className="hero">
+        <img
+          className="hero-logo"
+          src="/logo-emblem.png"
+          alt="Feast &amp; Fizz emblem"
+          width={132}
+          height={132}
+        />
         <h1>
           Feast <span className="amp">&amp;</span> Fizz
         </h1>

@@ -1,18 +1,19 @@
-/* Feast & Fizz — chalkboard theme. No build-time CSS framework; plain CSS. */
+/* Feast & Fizz — art-deco burgundy / gold / cream theme (from the new logo). */
 
 :root {
-  --board: #22302a;
-  --board-2: #2b3d34;
-  --board-3: #35483e;
-  --chalk: #f5f2e9;
-  --chalk-dim: #cfd4c9;
-  --chalk-faint: #9db0a4;
-  --line: rgba(245, 242, 233, 0.28);
-  --yellow: #ffd166;
-  --pink: #ff8fa3;
-  --mint: #8fd6b4;
-  --sky: #8ecae6;
-  --danger: #ff6b6b;
+  --board: #0d0b0a;
+  --board-2: #1d1215;
+  --board-3: #2a171c;
+  --burgundy: #5c1a22;
+  --chalk: #f9dfc4;
+  --chalk-dim: #d9c8a8;
+  --chalk-faint: #a08d6d;
+  --line: rgba(201, 164, 92, 0.35);
+  --yellow: #c9a45c;
+  --pink: #cf8b7d;
+  --mint: #e8dcc3;
+  --sky: #c9a45c;
+  --danger: #e06c5a;
   --radius: 14px;
 }
 
@@ -23,7 +24,7 @@
 body {
   margin: 0;
   background:
-    radial-gradient(1200px 500px at 50% -10%, rgba(255, 255, 255, 0.06), transparent),
+    radial-gradient(1200px 500px at 50% -10%, rgba(92, 26, 34, 0.55), transparent),
     var(--board);
   color: var(--chalk);
   font-family: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -35,9 +36,9 @@ h1,
 h2,
 h3,
 .chalk {
-  font-family: 'Patrick Hand', 'Segoe Print', 'Bradley Hand', cursive;
-  font-weight: 400;
-  letter-spacing: 0.02em;
+  font-family: 'Cinzel', 'Times New Roman', serif;
+  font-weight: 600;
+  letter-spacing: 0.05em;
 }
 
 a {
@@ -86,15 +87,24 @@ label {
 
 .hero {
   text-align: center;
-  padding: 1.5rem 0 0.5rem;
-  border-bottom: 2px dashed var(--line);
+  padding: 1.5rem 0 1rem;
+  border-bottom: 3px double var(--yellow);
   margin-bottom: 1rem;
 }
 
+.hero-logo {
+  width: 132px;
+  height: 132px;
+  display: block;
+  margin: 0 auto 0.5rem;
+}
+
 .hero h1 {
-  font-size: clamp(2.4rem, 8vw, 3.6rem);
+  font-size: clamp(2.2rem, 8vw, 3.4rem);
   margin: 0;
   line-height: 1.05;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 .hero h1 .amp {
@@ -159,7 +169,7 @@ label {
 
 .btn {
   background: var(--yellow);
-  color: #22302a;
+  color: #1a0f10;
   border: none;
   border-radius: 999px;
   padding: 0.55rem 1.1rem;
