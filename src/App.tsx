@@ -246,7 +246,7 @@ export default function App() {
         <h1>
           Feast <span className="amp">&amp;</span> Fizz
         </h1>
-        <p>Tonight&apos;s board — Springfield&apos;s food &amp; drink specials, on a budget.</p>
+        <p>Tonight&apos;s board — local food &amp; drink specials, on a budget.</p>
         <p className="today">{today}</p>
       </header>
 
@@ -385,8 +385,8 @@ export default function App() {
       )}
 
       <footer className="footer">
-        Feast &amp; Fizz · Springfield, MO · Prices come from listings and venue
-        sites — tap “Still live?” before you drive over.
+        Feast &amp; Fizz · Prices come from listings and venue sites — tap
+        “Still live?” before you drive over.
       </footer>
 
       {authOpen && (
