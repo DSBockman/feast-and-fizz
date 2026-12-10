@@ -100,6 +100,8 @@ label {
 }
 
 .hero h1 {
+  font-family: 'Limelight', 'Cinzel', serif;
+  font-weight: 400;
   font-size: clamp(2.2rem, 8vw, 3.4rem);
   margin: 0;
   line-height: 1.05;
