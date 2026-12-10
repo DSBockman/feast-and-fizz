@@ -116,13 +116,14 @@ here costs money.
 4. Click **New query** again.
 5. Open `supabase/migrations/002_add_address.sql`, copy it, paste it, and
    press **Run**. This adds an `address` column to the specials and fills in
-   the six starter addresses (shown on each card with a directions link).
+   the starter addresses (shown on each card with a directions link).
 6. Click **New query** again.
 7. Open `supabase/seed.sql`, copy it, paste it, and press **Run**. This adds
-   the six starter Springfield specials (Tacos El Gordo, Civil Kitchen,
-   St Michael's, Buffalo Wild Wings, Kai after Dark, Rebar Kitchen & Taproom).
+   the starter Springfield specials (Tacos El Gordo, Civil Kitchen,
+   St Michael's, Buffalo Wild Wings, Kai after Dark, Rebar Kitchen & Taproom,
+   Café Cusco, Retro Metro, The Rock, Haruno, Show Me Chuy).
    The prices are exactly as found on venue sites and listings — re-running
-   the seed just replaces those six, never anything users added.
+   the seed just replaces those, never anything users added.
 
 ### 3. Copy your two keys
 
@@ -213,7 +214,7 @@ feast-and-fizz/
   supabase/
     migrations/001_init.sql — tables, indexes, privacy rules, stats view
     migrations/002_add_address.sql — address column + starter addresses
-    seed.sql                — the six verified Springfield starter specials
+    seed.sql                — the verified Springfield starter specials
   .env.example              — the two values the app needs (no real keys)
 ```
 
@@ -234,6 +235,6 @@ feast-and-fizz/
   open the deployed app, create an account, and pin a test special.
 - **Google sign-in.** Needs the Google Cloud steps in step 5; it can't be
   tested without real Google credentials.
-- **Special details.** The six starter specials came from venue sites and
+- **Special details.** The starter specials came from venue sites and
   listings checked Dec 10, 2026 — not from visiting the venues. The app's own
   "Still live?" button is the way to keep them honest.
