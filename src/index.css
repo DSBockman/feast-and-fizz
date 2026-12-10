@@ -1,0 +1,608 @@
+/* Feast & Fizz — chalkboard theme. No build-time CSS framework; plain CSS. */
+
+:root {
+  --board: #22302a;
+  --board-2: #2b3d34;
+  --board-3: #35483e;
+  --chalk: #f5f2e9;
+  --chalk-dim: #cfd4c9;
+  --chalk-faint: #9db0a4;
+  --line: rgba(245, 242, 233, 0.28);
+  --yellow: #ffd166;
+  --pink: #ff8fa3;
+  --mint: #8fd6b4;
+  --sky: #8ecae6;
+  --danger: #ff6b6b;
+  --radius: 14px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(1200px 500px at 50% -10%, rgba(255, 255, 255, 0.06), transparent),
+    var(--board);
+  color: var(--chalk);
+  font-family: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+.chalk {
+  font-family: 'Patrick Hand', 'Segoe Print', 'Bradley Hand', cursive;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+}
+
+a {
+  color: var(--sky);
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+input,
+select,
+textarea {
+  font-family: inherit;
+  font-size: 1rem;
+  color: var(--chalk);
+  background: rgba(0, 0, 0, 0.25);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0.55rem 0.7rem;
+  width: 100%;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 2px solid var(--yellow);
+  outline-offset: 1px;
+}
+
+label {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--chalk-dim);
+  margin-bottom: 0.3rem;
+}
+
+.app {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 1rem 1rem 4rem;
+}
+
+/* ---------- header ---------- */
+
+.hero {
+  text-align: center;
+  padding: 1.5rem 0 0.5rem;
+  border-bottom: 2px dashed var(--line);
+  margin-bottom: 1rem;
+}
+
+.hero h1 {
+  font-size: clamp(2.4rem, 8vw, 3.6rem);
+  margin: 0;
+  line-height: 1.05;
+}
+
+.hero h1 .amp {
+  color: var(--yellow);
+}
+
+.hero p {
+  margin: 0.4rem 0 0;
+  color: var(--chalk-dim);
+}
+
+.hero .today {
+  margin-top: 0.6rem;
+  color: var(--yellow);
+  font-size: 0.95rem;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+
+.user-chip {
+  font-size: 0.9rem;
+  color: var(--chalk-dim);
+}
+
+.user-chip strong {
+  color: var(--chalk);
+}
+
+/* ---------- tabs ---------- */
+
+.tabs {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.25rem;
+}
+
+.tab {
+  background: transparent;
+  color: var(--chalk-dim);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.45rem 1rem;
+  font-size: 0.95rem;
+}
+
+.tab.active {
+  background: var(--chalk);
+  color: var(--board);
+  border-color: var(--chalk);
+  font-weight: 600;
+}
+
+/* ---------- buttons ---------- */
+
+.btn {
+  background: var(--yellow);
+  color: #22302a;
+  border: none;
+  border-radius: 999px;
+  padding: 0.55rem 1.1rem;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.btn.secondary {
+  background: transparent;
+  color: var(--chalk);
+  border: 1px solid var(--line);
+  font-weight: 600;
+}
+
+.btn.ghost {
+  background: transparent;
+  color: var(--chalk-dim);
+  border: none;
+  padding: 0.4rem 0.6rem;
+  font-weight: 600;
+}
+
+.btn.danger {
+  background: transparent;
+  color: var(--danger);
+  border: 1px solid rgba(255, 107, 107, 0.5);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn.small {
+  padding: 0.35rem 0.8rem;
+  font-size: 0.85rem;
+}
+
+/* ---------- board ---------- */
+
+.banner {
+  border: 2px dashed var(--yellow);
+  border-radius: var(--radius);
+  padding: 0.9rem 1.1rem;
+  margin-bottom: 1rem;
+  text-align: center;
+  background: rgba(255, 209, 102, 0.08);
+}
+
+.banner h2 {
+  margin: 0;
+  color: var(--yellow);
+  font-size: 1.5rem;
+}
+
+.banner p {
+  margin: 0.25rem 0 0;
+  color: var(--chalk-dim);
+}
+
+.notice {
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--yellow);
+  border-radius: 8px;
+  padding: 0.8rem 1rem;
+  margin-bottom: 1rem;
+  background: rgba(0, 0, 0, 0.2);
+  font-size: 0.95rem;
+}
+
+.notice.error {
+  border-left-color: var(--danger);
+}
+
+.controls {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+  align-items: center;
+}
+
+.controls .search {
+  flex: 1 1 220px;
+}
+
+.controls select {
+  width: auto;
+}
+
+.checkline {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.95rem;
+  color: var(--chalk-dim);
+  white-space: nowrap;
+}
+
+.checkline input {
+  width: auto;
+  accent-color: var(--yellow);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1rem;
+}
+
+.card {
+  background: var(--board-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1rem 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.card.tonight {
+  border-color: var(--yellow);
+  box-shadow: 0 0 0 1px var(--yellow) inset;
+}
+
+.card .place {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--chalk-faint);
+}
+
+.card h3 {
+  margin: 0;
+  font-size: 1.45rem;
+  line-height: 1.15;
+}
+
+.card .price {
+  font-size: 1.35rem;
+  color: var(--yellow);
+  font-weight: 800;
+}
+
+.card .meta {
+  font-size: 0.9rem;
+  color: var(--chalk-dim);
+}
+
+.card .details {
+  font-size: 0.95rem;
+  color: var(--chalk);
+}
+
+.badge-row {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.badge {
+  font-size: 0.78rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.15rem 0.6rem;
+  color: var(--chalk-dim);
+}
+
+.badge.tonight-badge {
+  border-color: var(--yellow);
+  color: var(--yellow);
+}
+
+.badge.cat-drink {
+  border-color: var(--sky);
+  color: var(--sky);
+}
+
+.badge.cat-food {
+  border-color: var(--mint);
+  color: var(--mint);
+}
+
+.badge.cat-dessert {
+  border-color: var(--pink);
+  color: var(--pink);
+}
+
+.card .confirm-line {
+  font-size: 0.85rem;
+  color: var(--chalk-faint);
+}
+
+.card-actions {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-top: 0.35rem;
+}
+
+.card-actions .spacer {
+  flex: 1;
+}
+
+.empty {
+  text-align: center;
+  color: var(--chalk-dim);
+  padding: 2.5rem 1rem;
+  border: 2px dashed var(--line);
+  border-radius: var(--radius);
+}
+
+/* ---------- forms / modal ---------- */
+
+.form-grid {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.8rem;
+}
+
+@media (max-width: 560px) {
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+.hint {
+  font-size: 0.82rem;
+  color: var(--chalk-faint);
+  margin-top: 0.2rem;
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 2rem 1rem;
+  z-index: 50;
+  overflow-y: auto;
+}
+
+.modal {
+  background: var(--board-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  width: 100%;
+  max-width: 520px;
+}
+
+.modal h2 {
+  margin-top: 0;
+  font-size: 1.6rem;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 0.6rem;
+  justify-content: flex-end;
+  margin-top: 1rem;
+  flex-wrap: wrap;
+}
+
+.stars {
+  display: flex;
+  gap: 0.3rem;
+}
+
+.star {
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--chalk-dim);
+  border-radius: 8px;
+  font-size: 1.3rem;
+  padding: 0.25rem 0.6rem;
+  line-height: 1;
+}
+
+.star.on {
+  border-color: var(--yellow);
+  color: var(--yellow);
+  background: rgba(255, 209, 102, 0.12);
+}
+
+/* ---------- diary & titles ---------- */
+
+.diary-entry {
+  background: var(--board-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 0.9rem 1.1rem;
+  margin-bottom: 0.75rem;
+}
+
+.diary-entry .head {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  align-items: baseline;
+  flex-wrap: wrap;
+}
+
+.diary-entry h3 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.diary-entry .date {
+  font-size: 0.85rem;
+  color: var(--chalk-faint);
+  white-space: nowrap;
+}
+
+.diary-entry .stars-line {
+  color: var(--yellow);
+  letter-spacing: 0.1em;
+}
+
+.diary-entry .note {
+  margin: 0.35rem 0 0;
+  font-size: 0.95rem;
+}
+
+.ladder {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1rem 1.1rem;
+  margin-bottom: 1rem;
+  background: var(--board-2);
+}
+
+.ladder h2 {
+  margin: 0 0 0.25rem;
+  font-size: 1.5rem;
+}
+
+.ladder .current {
+  font-size: 1.1rem;
+  color: var(--yellow);
+  margin: 0.2rem 0 0.75rem;
+}
+
+.ladder ol {
+  margin: 0;
+  padding-left: 1.3rem;
+  color: var(--chalk-dim);
+}
+
+.ladder li {
+  padding: 0.15rem 0;
+}
+
+.ladder li.done {
+  color: var(--chalk);
+}
+
+.ladder li.next-up {
+  color: var(--yellow);
+}
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.stat {
+  background: var(--board-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 0.8rem;
+  text-align: center;
+}
+
+.stat .num {
+  font-size: 1.7rem;
+  font-weight: 800;
+  color: var(--yellow);
+}
+
+.stat .label {
+  font-size: 0.85rem;
+  color: var(--chalk-dim);
+}
+
+.footer {
+  margin-top: 3rem;
+  text-align: center;
+  color: var(--chalk-faint);
+  font-size: 0.85rem;
+}
+
+/* ---------- title badges ---------- */
+
+.title-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.15rem 0.6rem;
+  font-size: 0.8rem;
+  color: var(--chalk);
+  background: rgba(0, 0, 0, 0.2);
+  white-space: nowrap;
+}
+
+.title-badge svg {
+  color: var(--yellow);
+}
+
+.whoami {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.ladder-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.ladder-row svg {
+  color: var(--yellow);
+}
+
+.diary-who {
+  color: var(--chalk-dim);
+  font-size: 0.95rem;
+  margin: 0 0 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
