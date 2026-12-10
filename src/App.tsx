@@ -13,6 +13,7 @@ import AuthPanel from './components/AuthPanel'
 import Board from './components/Board'
 import Diary from './components/Diary'
 import GrabModal from './components/GrabModal'
+import InstallCard from './components/InstallCard'
 import SpecialForm from './components/SpecialForm'
 import TitleBadge from './components/TitleBadge'
 import TitlesPanel from './components/TitlesPanel'
@@ -29,6 +30,9 @@ export default function App() {
   const [tab, setTab] = useState<Tab>('board')
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
+  const [installDismissed, setInstallDismissed] = useState(
+    () => localStorage.getItem('feast-fizz-install-dismissed') === '1',
+  )
 
   // Modals: 'auth' | 'add' | 'edit' | 'grab' | null
   const [authOpen, setAuthOpen] = useState(false)
@@ -250,6 +254,15 @@ export default function App() {
         <p className="today">{today}</p>
       </header>
 
+      {!installDismissed && (
+        <InstallCard
+          onDismiss={() => {
+            localStorage.setItem('feast-fizz-install-dismissed', '1')
+            setInstallDismissed(true)
+          }}
+        />
+      )}
+
       <div className="topbar">
         <div className="whoami">
           {user ? (
@@ -387,6 +400,22 @@ export default function App() {
       <footer className="footer">
         Feast &amp; Fizz · Prices come from listings and venue sites — tap
         “Still live?” before you drive over.
+        {installDismissed && (
+          <>
+            {' '}
+            <button
+              className="btn ghost"
+              type="button"
+              onClick={() => {
+                localStorage.removeItem('feast-fizz-install-dismissed')
+                setInstallDismissed(false)
+                window.scrollTo({ top: 0, behavior: 'smooth' })
+              }}
+            >
+              Install the app
+            </button>
+          </>
+        )}
       </footer>
 
       {authOpen && (
