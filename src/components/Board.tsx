@@ -11,6 +11,8 @@ interface BoardProps {
   myConfirmedIds: Set<string>
   myGrabbedIds: Set<string>
   boardCleared: boolean
+  /** Every kind of special each place has, by place name. */
+  placeCategories: Record<string, Category[]>
   onAdd: () => void
   onConfirm: (special: Special) => void
   onGrab: (special: Special) => void
@@ -25,6 +27,7 @@ export default function Board({
   myConfirmedIds,
   myGrabbedIds,
   boardCleared,
+  placeCategories,
   onAdd,
   onConfirm,
   onGrab,
@@ -132,7 +135,7 @@ export default function Board({
           Tonight only ({tonightCount})
         </label>
         <button className="btn" type="button" onClick={onAdd}>
-          + Pin a special
+          + Add New Special
         </button>
       </div>
 
@@ -149,7 +152,7 @@ export default function Board({
             Nothing on the board matches
           </h2>
           <p style={{ margin: 0 }}>
-            Try clearing a filter — or pin the first special yourself.
+            Try clearing a filter — or add the first special yourself.
           </p>
         </div>
       ) : (
@@ -163,6 +166,7 @@ export default function Board({
               user={user}
               myConfirmed={myConfirmedIds.has(s.id)}
               grabbedByMe={myGrabbedIds.has(s.id)}
+              placeCategories={placeCategories[s.place] ?? [s.category]}
               onConfirm={onConfirm}
               onGrab={onGrab}
               onEdit={onEdit}
