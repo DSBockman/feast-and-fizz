@@ -170,7 +170,7 @@ export default function SpecialForm({ initial, onSave, onCancel }: SpecialFormPr
           Cancel
         </button>
         <button className="btn" type="submit" disabled={busy}>
-          {busy ? 'Saving…' : initial ? 'Save changes' : 'Pin it to the board'}
+          {busy ? 'Saving…' : initial ? 'Save changes' : 'Add it to the board'}
         </button>
       </div>
     </form>
