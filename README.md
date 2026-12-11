@@ -118,7 +118,11 @@ here costs money.
    press **Run**. This adds an `address` column to the specials and fills in
    the starter addresses (shown on each card with a directions link).
 6. Click **New query** again.
-7. Open `supabase/seed.sql`, copy it, paste it, and press **Run**. This adds
+7. Open `supabase/migrations/003_add_moderation.sql`, copy it, paste it, and
+   press **Run**. This adds the review queue (see "Reviewing new listings"
+   below) and marks the starter listings approved.
+8. Click **New query** again.
+9. Open `supabase/seed.sql`, copy it, paste it, and press **Run**. This adds
    the starter Springfield specials (Tacos El Gordo, Civil Kitchen,
    St Michael's, Buffalo Wild Wings, Kai after Dark, Rebar Kitchen & Taproom,
    Café Cusco, Retro Metro, The Rock, Haruno, Show Me Chuy, La Doña).
@@ -214,6 +218,7 @@ feast-and-fizz/
   supabase/
     migrations/001_init.sql — tables, indexes, privacy rules, stats view
     migrations/002_add_address.sql — address column + starter addresses
+    migrations/003_add_moderation.sql — review status, admin check, queue rules
     seed.sql                — the verified Springfield starter specials
   .env.example              — the two values the app needs (no real keys)
 ```
@@ -226,6 +231,29 @@ feast-and-fizz/
 - A diary visit is visible only to the person who logged it.
 - The public counts (confirmations, grabs) come from a database view that
   only exposes totals — never who did what.
+
+## Reviewing new listings (moderation queue)
+
+New listings submitted through the app do **not** go live right away. They
+start as `pending` and wait in a review queue that only the admin sees.
+
+- **Admin:** davidsbockman@gmail.com — set in `src/lib/admin.ts` and in
+  migration `003_add_moderation.sql` (`public.is_admin`). Change it in both
+  places if the admin ever changes.
+- **The queue:** when the admin signs in, a "Review queue" section sits above
+  the board. Approve puts the listing live; Reject keeps it hidden (the
+  person who submitted it sees "Not approved" and can edit it to send it
+  back for review, or delete it).
+- **Submitters** see their own waiting listings under "Your submissions
+  waiting for review" — nobody else can see them.
+- **The admin's own listings** go live immediately (no self-review).
+- **Profanity screen:** the form checks the place, title, and details
+  against a short blocklist (`src/lib/profanity.ts`) before submitting.
+  That is only a tripwire — the queue is the real control, and the database
+  itself blocks anyone but the admin from changing a listing's status (a
+  trigger in migration 003), so a user cannot approve their own listing.
+- **Seed listings** (the starter specials) are marked `approved` by the
+  migration, so they stay live.
 
 ## What still needs a real check
 
