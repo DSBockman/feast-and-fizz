@@ -1,6 +1,7 @@
 import type { User } from '@supabase/supabase-js'
-import type { Special, SpecialStats } from '../lib/types'
+import type { Category, Special, SpecialStats } from '../lib/types'
 import { formatDate } from '../lib/days'
+import CategoryIcon from './CategoryIcon'
 
 interface SpecialCardProps {
   special: Special
@@ -9,6 +10,8 @@ interface SpecialCardProps {
   user: User | null
   myConfirmed: boolean
   grabbedByMe: boolean
+  /** Every kind of special this place has — one icon per kind. */
+  placeCategories?: Category[]
   onConfirm: (special: Special) => void
   onGrab: (special: Special) => void
   onEdit: (special: Special) => void
@@ -22,6 +25,7 @@ export default function SpecialCard({
   user,
   myConfirmed,
   grabbedByMe,
+  placeCategories,
   onConfirm,
   onGrab,
   onEdit,
@@ -31,6 +35,7 @@ export default function SpecialCard({
   const lastConfirmed = stats?.last_confirmed_at
   const grabs = stats?.grabs_count ?? 0
   const isMine = Boolean(user && special.created_by === user.id)
+  const categories = placeCategories ?? [special.category]
   const directionsUrl = special.address
     ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
         `${special.place}, ${special.address}`,
@@ -39,7 +44,14 @@ export default function SpecialCard({
 
   return (
     <article className={`card${tonight ? ' tonight' : ''}`}>
-      <div className="place">{special.place}</div>
+      <div className="place">
+        <span className="place-icons" aria-hidden="true">
+          {categories.map((c) => (
+            <CategoryIcon key={c} category={c} />
+          ))}
+        </span>
+        <span>{special.place}</span>
+      </div>
       <h3>{special.title}</h3>
       <div className="price">{special.price}</div>
       <div className="badge-row">
