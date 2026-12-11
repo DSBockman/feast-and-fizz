@@ -204,6 +204,7 @@ feast-and-fizz/
     components/
       Board.tsx             — search, filters, sort, board-cleared banner
       SpecialCard.tsx       — one special + Still live? / I grabbed this
+      CategoryIcon.tsx      — food / drink / dessert / other icon by a place name
       SpecialForm.tsx       — add / edit a special
       GrabModal.tsx         — log a visit (date, stars, note)
       Diary.tsx             — personal log of grabbed specials
