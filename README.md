@@ -121,7 +121,7 @@ here costs money.
 7. Open `supabase/seed.sql`, copy it, paste it, and press **Run**. This adds
    the starter Springfield specials (Tacos El Gordo, Civil Kitchen,
    St Michael's, Buffalo Wild Wings, Kai after Dark, Rebar Kitchen & Taproom,
-   Café Cusco, Retro Metro, The Rock, Haruno, Show Me Chuy).
+   Café Cusco, Retro Metro, The Rock, Haruno, Show Me Chuy, La Doña).
    The prices are exactly as found on venue sites and listings — re-running
    the seed just replaces those, never anything users added.
 
