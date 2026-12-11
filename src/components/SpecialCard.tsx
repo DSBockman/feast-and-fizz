@@ -47,6 +47,12 @@ export default function SpecialCard({
         <span className="badge">{special.days}</span>
         <span className="badge">{special.hours}</span>
         {tonight && <span className="badge tonight-badge">Tonight</span>}
+        {special.status === 'pending' && (
+          <span className="badge pending-badge">Awaiting review</span>
+        )}
+        {special.status === 'rejected' && (
+          <span className="badge rejected-badge">Not approved</span>
+        )}
         {special.ends_on && <span className="badge">Ends {formatDate(special.ends_on)}</span>}
       </div>
       {special.address && directionsUrl && (
@@ -58,6 +64,16 @@ export default function SpecialCard({
         </div>
       )}
       <p className="details">{special.details}</p>
+      {special.status === 'pending' && (
+        <div className="confirm-line">
+          Waiting for review — it will show on the board once approved.
+        </div>
+      )}
+      {special.status === 'rejected' && (
+        <div className="confirm-line">
+          Not approved — edit it to send it back for review, or remove it.
+        </div>
+      )}
       <div className="confirm-line">
         {confirmations > 0 ? (
           <>
@@ -70,17 +86,21 @@ export default function SpecialCard({
         )}
       </div>
       <div className="card-actions">
-        <button
-          className="btn small secondary"
-          type="button"
-          onClick={() => onConfirm(special)}
-          title={user ? 'Confirm this deal is still live' : 'Sign in to confirm'}
-        >
-          {myConfirmed ? '✓ You confirmed' : 'Still live?'}
-        </button>
-        <button className="btn small" type="button" onClick={() => onGrab(special)}>
-          {grabbedByMe ? 'Grabbed ✓ — log again' : 'I grabbed this'}
-        </button>
+        {special.status === 'approved' && (
+          <>
+            <button
+              className="btn small secondary"
+              type="button"
+              onClick={() => onConfirm(special)}
+              title={user ? 'Confirm this deal is still live' : 'Sign in to confirm'}
+            >
+              {myConfirmed ? '✓ You confirmed' : 'Still live?'}
+            </button>
+            <button className="btn small" type="button" onClick={() => onGrab(special)}>
+              {grabbedByMe ? 'Grabbed ✓ — log again' : 'I grabbed this'}
+            </button>
+          </>
+        )}
         {isMine && (
           <>
             <span className="spacer" />
