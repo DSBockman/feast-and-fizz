@@ -424,6 +424,53 @@ label {
   color: var(--yellow);
 }
 
+.badge.pending-badge {
+  border-color: var(--yellow);
+  color: var(--yellow);
+}
+
+.badge.rejected-badge {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+/* ---------- review queue ---------- */
+
+.review-queue {
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--yellow);
+  border-radius: 8px;
+  padding: 0.9rem 1rem;
+  margin-bottom: 1rem;
+  background: rgba(0, 0, 0, 0.2);
+}
+
+.review-queue h2 {
+  margin: 0 0 0.25rem;
+  font-size: 1.15rem;
+}
+
+.review-item {
+  border-top: 1px solid var(--line);
+  padding: 0.7rem 0;
+}
+
+.review-item:first-of-type {
+  border-top: none;
+}
+
+.review-item .details {
+  color: var(--chalk-dim);
+  font-size: 0.9rem;
+  margin: 0.3rem 0 0.6rem;
+}
+
+.review-actions {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
 .badge.cat-drink {
   border-color: var(--sky);
   color: var(--sky);
