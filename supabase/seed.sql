@@ -8,6 +8,11 @@
 -- Café Cusco, Retro Metro, The Rock and Haruno list happy hour days/hours
 -- on their own sites but no prices, so their price reads "Happy hour deals"
 -- (same as Rebar). Show Me Chuy prices are from the News-Leader, Jun 2026.
+-- La Doña drink specials are from the in-house menu photo David sent Dec 10,
+-- 2026; La Doña IS Tacos El Gordo #2 (5360 S Campbell Ave) — same business,
+-- and their Nov 16, 2026 post confirms tacos are $1.50 with 20+ fillings.
+-- The Mon 16oz draft price was blacked out on the menu photo, so it is not
+-- listed; Thu and Weekend both show $2.99 for it.
 -- Re-running this file is safe: it first removes the previous seed rows
 -- (rows with no creator) and re-inserts them. Listings added by users are
 -- never touched.
@@ -136,5 +141,16 @@ values
     '3–5pm',
     'Mexican-Italian fusion. Happy hour Tue–Fri 3–5pm: $10 margaritas and mezcalitas, $2 off house cocktails, $6 caprese, $10 toasted ravioli or fried calamari. Per the News-Leader, Jun 2026.',
     '1410 E Republic Rd, Springfield, MO',
+    null
+  ),
+  (
+    'La Doña Mexican Bar & Grill (Tacos El Gordo #2)',
+    'Daily Drink Specials',
+    '$2.99–$25',
+    'drink',
+    'Mon–Sat',
+    'All day',
+    'Daily drink specials at the Campbell Ave location — La Doña is Tacos El Gordo #2. Mon: 2x1 margarita $6.50, 24oz draft $6.99. Tue: Cantarito $8.99, Paloma $8.99, Caguama $6.99. Wed: 2x1 16oz draft $4.75, 2x1 house tequila shots $5.99, margarita pitcher $19.99. Thu: 2x1 margarita $6.50, 24oz draft $6.99, 16oz draft $2.99. Fri: Big House Margarita 2x1 $9.99, $1.50 off bottled beer, bucket of 6 $25. Weekend: Michelada Caguama Shrimp $15.49, flavored margaritas $5.49, 16oz draft $2.99. From the in-house menu, Dec 10, 2026 — Mon 16oz draft price was blacked out on the photo.',
+    '5360 S Campbell Ave, Springfield, MO 65810',
     null
   );
