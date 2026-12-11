@@ -2,6 +2,9 @@ export type Category = 'food' | 'drink' | 'dessert' | 'other'
 
 export const CATEGORIES: Category[] = ['food', 'drink', 'dessert', 'other']
 
+/** Review state for a listing. New app submissions start as 'pending'. */
+export type SpecialStatus = 'pending' | 'approved' | 'rejected'
+
 export interface Special {
   id: string
   place: string
@@ -16,6 +19,8 @@ export interface Special {
   address: string | null
   ends_on: string | null
   created_by: string | null
+  /** 'pending' = waiting for admin review, 'approved' = on the public board. */
+  status: SpecialStatus
   created_at: string
   updated_at: string
 }
