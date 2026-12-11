@@ -302,6 +302,17 @@ label {
   text-transform: uppercase;
   letter-spacing: 0.08em;
   color: var(--chalk-faint);
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.place-icons {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  color: var(--chalk-dim);
+  flex-shrink: 0;
 }
 
 .card h3 {
