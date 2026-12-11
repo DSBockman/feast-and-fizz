@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react'
 import type { Session, User } from '@supabase/supabase-js'
 import { isConfigured, supabase } from './lib/supabase'
 import type {
+  Category,
   Confirmation,
   Special,
   SpecialInput,
@@ -21,6 +22,7 @@ import TitleBadge from './components/TitleBadge'
 import TitlesPanel from './components/TitlesPanel'
 import { isAdminUser } from './lib/admin'
 import { findBlockedWord } from './lib/profanity'
+import { CATEGORIES } from './lib/types'
 import { GRABBING_LADDER, LISTING_LADDER, titleProgress } from './lib/titles'
 
 type Tab = 'board' | 'log' | 'titles'
@@ -71,6 +73,22 @@ export default function App() {
         : [],
     [specials, user],
   )
+
+  /**
+   * Every kind of special each place has, by place name — so a card shows a
+   * food icon, a drink icon, or both when the place has both kinds.
+   */
+  const placeCategories = useMemo(() => {
+    const map: Record<string, Category[]> = {}
+    for (const s of specials) {
+      const list = map[s.place] ?? (map[s.place] = [])
+      if (!list.includes(s.category)) list.push(s.category)
+    }
+    for (const list of Object.values(map)) {
+      list.sort((a, b) => CATEGORIES.indexOf(a) - CATEGORIES.indexOf(b))
+    }
+    return map
+  }, [specials])
 
   const loadAll = useCallback(async (currentUser: User | null) => {
     const { data: specialsData, error: specialsError } = await supabase
@@ -454,6 +472,7 @@ export default function App() {
                     user={user}
                     myConfirmed={false}
                     grabbedByMe={false}
+                    placeCategories={placeCategories[s.place] ?? [s.category]}
                     onConfirm={handleConfirm}
                     onGrab={(sp) => {
                       if (!requireAuth()) return
@@ -476,6 +495,7 @@ export default function App() {
             myConfirmedIds={myConfirmedIds}
             myGrabbedIds={myGrabbedIds}
             boardCleared={boardCleared}
+            placeCategories={placeCategories}
             onAdd={() => {
               if (!requireAuth()) return
               setEditing(null)
@@ -581,7 +601,7 @@ export default function App() {
             aria-label={editing ? 'Edit special' : 'Add a special'}
             onClick={(e) => e.stopPropagation()}
           >
-            <h2>{editing ? 'Edit this special' : 'Pin a special to the board'}</h2>
+            <h2>{editing ? 'Edit this special' : 'Add a new special'}</h2>
             <SpecialForm
               initial={editing}
               onSave={editing ? handleEdit : handleAdd}
