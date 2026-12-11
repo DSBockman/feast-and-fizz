@@ -14,9 +14,13 @@ import Board from './components/Board'
 import Diary from './components/Diary'
 import GrabModal from './components/GrabModal'
 import InstallCard from './components/InstallCard'
+import ReviewQueue from './components/ReviewQueue'
+import SpecialCard from './components/SpecialCard'
 import SpecialForm from './components/SpecialForm'
 import TitleBadge from './components/TitleBadge'
 import TitlesPanel from './components/TitlesPanel'
+import { isAdminUser } from './lib/admin'
+import { findBlockedWord } from './lib/profanity'
 import { GRABBING_LADDER, LISTING_LADDER, titleProgress } from './lib/titles'
 
 type Tab = 'board' | 'log' | 'titles'
@@ -30,6 +34,7 @@ export default function App() {
   const [tab, setTab] = useState<Tab>('board')
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
+  const [notice, setNotice] = useState<string | null>(null)
   const [installDismissed, setInstallDismissed] = useState(
     () => localStorage.getItem('feast-fizz-install-dismissed') === '1',
   )
@@ -41,6 +46,31 @@ export default function App() {
   const [grabbing, setGrabbing] = useState<Special | null>(null)
 
   const user: User | null = session?.user ?? null
+
+  /** Only the admin sees pending/rejected listings from other people. */
+  const isAdmin = isAdminUser(user)
+
+  /** The public board: approved listings only. */
+  const approvedSpecials = useMemo(
+    () => specials.filter((s) => s.status === 'approved'),
+    [specials],
+  )
+  const pendingSpecials = useMemo(
+    () => specials.filter((s) => s.status === 'pending'),
+    [specials],
+  )
+  const rejectedSpecials = useMemo(
+    () => specials.filter((s) => s.status === 'rejected'),
+    [specials],
+  )
+  /** My own listings that are not live yet (shown back to me, nobody else). */
+  const myUnreviewed = useMemo(
+    () =>
+      user
+        ? specials.filter((s) => s.created_by === user.id && s.status !== 'approved')
+        : [],
+    [specials, user],
+  )
 
   const loadAll = useCallback(async (currentUser: User | null) => {
     const { data: specialsData, error: specialsError } = await supabase
@@ -123,13 +153,17 @@ export default function App() {
   const boardCleared = useMemo(
     () =>
       Boolean(user) &&
-      specials.length > 0 &&
-      specials.every((s) => myGrabbedIds.has(s.id)),
-    [user, specials, myGrabbedIds],
+      approvedSpecials.length > 0 &&
+      approvedSpecials.every((s) => myGrabbedIds.has(s.id)),
+    [user, approvedSpecials, myGrabbedIds],
   )
 
   const listedCount = useMemo(
-    () => (user ? specials.filter((s) => s.created_by === user.id).length : 0),
+    () =>
+      user
+        ? specials.filter((s) => s.created_by === user.id && s.status === 'approved')
+            .length
+        : 0,
     [user, specials],
   )
   const spotsVisited = useMemo(
@@ -155,24 +189,66 @@ export default function App() {
 
   async function handleAdd(input: SpecialInput) {
     if (!user) return
+    const blocked = findBlockedWord(`${input.place} ${input.title} ${input.details}`)
+    if (blocked) {
+      throw new Error(
+        `That listing looks like it contains a word we don't allow ("${blocked}") — please clean it up and try again.`,
+      )
+    }
+    // Admin listings go live right away; everyone else waits for review.
     const { error } = await supabase.from('specials').insert({
       ...input,
       created_by: user.id,
+      status: isAdmin ? 'approved' : 'pending',
     })
     if (error) throw error
     setFormOpen(false)
+    if (!isAdmin) {
+      setNotice(
+        'Thanks — your special is waiting for review and will show up on the board once it’s approved.',
+      )
+    }
     await loadAll(user)
   }
 
   async function handleEdit(input: SpecialInput) {
     if (!user || !editing) return
+    const blocked = findBlockedWord(`${input.place} ${input.title} ${input.details}`)
+    if (blocked) {
+      throw new Error(
+        `That listing looks like it contains a word we don't allow ("${blocked}") — please clean it up and try again.`,
+      )
+    }
+    // Editing a rejected listing sends it back for review.
     const { error } = await supabase
       .from('specials')
-      .update({ ...input, updated_at: new Date().toISOString() })
+      .update({
+        ...input,
+        updated_at: new Date().toISOString(),
+        ...(editing.status === 'rejected' ? { status: 'pending' } : {}),
+      })
       .eq('id', editing.id)
     if (error) throw error
+    const wasRejected = editing.status === 'rejected'
     setEditing(null)
     setFormOpen(false)
+    if (wasRejected) {
+      setNotice('Sent back for review — it will show up once it’s approved.')
+    }
+    await loadAll(user)
+  }
+
+  /** Admin only: approve a waiting listing (goes live) or reject it. */
+  async function handleReview(special: Special, status: 'approved' | 'rejected') {
+    if (!user || !isAdmin) return
+    const { error } = await supabase
+      .from('specials')
+      .update({ status, updated_at: new Date().toISOString() })
+      .eq('id', special.id)
+    if (error) {
+      setError(error.message)
+      return
+    }
     await loadAll(user)
   }
 
@@ -315,6 +391,15 @@ export default function App() {
         </div>
       )}
 
+      {notice && (
+        <div className="notice">
+          {notice}{' '}
+          <button className="btn ghost" type="button" onClick={() => setNotice(null)}>
+            Dismiss
+          </button>
+        </div>
+      )}
+
       <nav className="tabs" aria-label="Sections">
         <button
           className={`tab${tab === 'board' ? ' active' : ''}`}
@@ -342,29 +427,72 @@ export default function App() {
       {loading ? (
         <div className="empty">Chalking up the board…</div>
       ) : tab === 'board' ? (
-        <Board
-          specials={specials}
-          stats={stats}
-          user={user}
-          myConfirmedIds={myConfirmedIds}
-          myGrabbedIds={myGrabbedIds}
-          boardCleared={boardCleared}
-          onAdd={() => {
-            if (!requireAuth()) return
-            setEditing(null)
-            setFormOpen(true)
-          }}
-          onConfirm={handleConfirm}
-          onGrab={(s) => {
-            if (!requireAuth()) return
-            setGrabbing(s)
-          }}
-          onEdit={(s) => {
-            setEditing(s)
-            setFormOpen(true)
-          }}
-          onDelete={handleDelete}
-        />
+        <>
+          {isAdmin && (
+            <ReviewQueue
+              pending={pendingSpecials}
+              rejected={rejectedSpecials}
+              onApprove={(s) => handleReview(s, 'approved')}
+              onReject={(s) => handleReview(s, 'rejected')}
+              onDelete={handleDelete}
+            />
+          )}
+          {!isAdmin && myUnreviewed.length > 0 && (
+            <section className="review-queue" aria-label="Your submissions">
+              <h2>Your submissions waiting for review</h2>
+              <p style={{ margin: '0 0 0.5rem', color: 'var(--chalk-dim)' }}>
+                Only you can see these — they go live on the board once
+                approved.
+              </p>
+              <div className="grid">
+                {myUnreviewed.map((s) => (
+                  <SpecialCard
+                    key={s.id}
+                    special={s}
+                    stats={stats[s.id]}
+                    tonight={false}
+                    user={user}
+                    myConfirmed={false}
+                    grabbedByMe={false}
+                    onConfirm={handleConfirm}
+                    onGrab={(sp) => {
+                      if (!requireAuth()) return
+                      setGrabbing(sp)
+                    }}
+                    onEdit={(sp) => {
+                      setEditing(sp)
+                      setFormOpen(true)
+                    }}
+                    onDelete={handleDelete}
+                  />
+                ))}
+              </div>
+            </section>
+          )}
+          <Board
+            specials={approvedSpecials}
+            stats={stats}
+            user={user}
+            myConfirmedIds={myConfirmedIds}
+            myGrabbedIds={myGrabbedIds}
+            boardCleared={boardCleared}
+            onAdd={() => {
+              if (!requireAuth()) return
+              setEditing(null)
+              setFormOpen(true)
+            }}
+            onConfirm={handleConfirm}
+            onGrab={(s) => {
+              if (!requireAuth()) return
+              setGrabbing(s)
+            }}
+            onEdit={(s) => {
+              setEditing(s)
+              setFormOpen(true)
+            }}
+            onDelete={handleDelete}
+          />
+        </>
       ) : tab === 'log' ? (
         user ? (
           <Diary
@@ -393,7 +521,7 @@ export default function App() {
           listedCount={listedCount}
           grabbedCount={myVisits.length}
           spotsVisited={spotsVisited}
-          totalSpecials={specials.length}
+          totalSpecials={approvedSpecials.length}
         />
       )}
 
